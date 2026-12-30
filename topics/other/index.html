@@ -1,0 +1,11 @@
+---
+layout: page
+title: "AI·기타"
+description: "AI, 기술, 검색 및 다른 분야의 정보 콘텐츠."
+topic: other
+---
+<nav class="topic-nav" aria-label="분야 선택">
+<a href="{{ '/articles/' | relative_url }}">전체</a>
+{% for topic in site.data.topics %}<a href="{{ '/topics/' | append: topic.id | append: '/' | relative_url }}"{% if page.topic == topic.id %} aria-current="page"{% endif %}>{{ topic.name | escape }}</a>{% endfor %}
+</nav>
+{% assign selected = site.categories[page.topic] %}<section aria-labelledby="topic-posts"><h2 id="topic-posts">공개 콘텐츠 ({{ selected.size | default: 0 }})</h2>{% include post-list.html posts=selected %}</section>

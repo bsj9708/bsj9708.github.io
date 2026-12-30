@@ -1,0 +1,21 @@
+---
+layout: default
+---
+{% assign group = page.categories | first %}
+{% assign topic = site.data.topics | where: "id", group | first %}
+<article class="article">
+  <nav class="breadcrumbs" aria-label="현재 위치"><a href="{{ '/' | relative_url }}">홈</a><span aria-hidden="true">/</span><a href="{{ '/articles/' | relative_url }}">콘텐츠</a>{% if topic %}<span aria-hidden="true">/</span><a href="{{ '/topics/' | append: group | append: '/' | relative_url }}">{{ topic.name | escape }}</a>{% endif %}</nav>
+  <header class="article-header">
+    {% if topic %}<p class="eyebrow">{{ topic.name | escape }}</p>{% endif %}
+    <h1>{{ page.title | escape }}</h1>
+    <p class="lede">{{ page.description | escape }}</p>
+    <div class="article-meta">작성: {{ page.author | default: site.title | escape }} <span>·</span> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>{% if page.last_modified_at %} <span>·</span> 수정: <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%Y.%m.%d" }}</time>{% endif %}</div>
+  </header>
+  {% if group == "medical" %}<aside class="notice">이 글은 일반적인 의료·과학 정보이며 개인별 진단이나 치료를 대신하지 않습니다.</aside>{% elsif group == "legal" %}<aside class="notice">이 글은 일반적인 법률 정보이며 개인별 법률 자문을 대신하지 않습니다. 적용 법령과 사실관계를 확인해야 합니다.</aside>{% endif %}
+  <div class="prose article-body">{{ content }}</div>
+  <aside class="article-note">
+    <h2>연구 및 편집 안내</h2>
+    <p>AI가 원고 작성을 지원하고 운영자가 검토한 정보 콘텐츠입니다. {{ site.title }}의 검색 노출 실험에 포함될 수 있습니다.</p>
+    <a href="{{ '/about/' | relative_url }}">편집 원칙 확인</a>
+  </aside>
+</article>

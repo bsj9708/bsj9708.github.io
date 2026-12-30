@@ -1,0 +1,15 @@
+{% assign post_count = include.posts | size %}{% if post_count > 0 %}
+<div class="post-list">
+  {% for post in include.posts %}
+    {% assign group = post.categories | first %}
+    {% assign topic = site.data.topics | where: "id", group | first %}
+    <article class="post-item">
+      <div class="post-meta">{% if topic %}{{ topic.name | escape }} · {% endif %}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time></div>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+      <p>{{ post.description | escape }}</p>
+    </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><p>아직 공개된 연구 콘텐츠가 없습니다.</p><span>검토를 마친 원고부터 차례로 등록됩니다.</span></div>
+{% endif %}

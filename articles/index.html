@@ -1,0 +1,10 @@
+---
+layout: page
+title: "연구 콘텐츠"
+description: "공개된 의료·뇌과학, 법률 및 AI·기타 분야의 정보 콘텐츠를 확인하세요."
+---
+<nav class="topic-nav" aria-label="분야 선택">
+<a aria-current="page" href="{{ '/articles/' | relative_url }}">전체</a>
+{% for topic in site.data.topics %}<a href="{{ '/topics/' | append: topic.id | append: '/' | relative_url }}">{{ topic.name | escape }}</a>{% endfor %}
+</nav>
+<section aria-labelledby="all-posts"><h2 id="all-posts">전체 콘텐츠 ({{ site.posts.size }})</h2>{% include post-list.html posts=site.posts %}</section>

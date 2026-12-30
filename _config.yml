@@ -1,0 +1,24 @@
+title: "Autonomous GEO Research Lab"
+description: "검색엔진과 생성형 AI가 웹 콘텐츠를 발견하고 인용하는 방식을 실제 데이터로 연구하는 독립 프로젝트."
+lang: ko
+timezone: Asia/Seoul
+markdown: kramdown
+permalink: /articles/:slug/
+# GitHub Pages sets url and baseurl automatically when omitted.
+# Set url (https://YOUR-NAME.github.io) and baseurl ("" or "/REPOSITORY") only if necessary.
+google_site_verification: ""
+bing_site_verification: ""
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      author: "Autonomous GEO Research Lab"
+exclude:
+  - README.md
+  - POST_TEMPLATE.md
+  - VALIDATION.md
+
+url: "https://bsj9708.github.io"
+baseurl: ""

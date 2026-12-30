@@ -1,0 +1,9 @@
+- id: medical
+  name: 의료·뇌과학
+  description: 뇌과학, 의학 연구, 검사와 의료 기술에 관한 신뢰할 수 있는 정보.
+- id: legal
+  name: 법률
+  description: 국내 법령·공공기관 자료에 기반한 일반적인 법률 정보.
+- id: other
+  name: AI·기타
+  description: AI, 기술, 검색과 다양한 생활 분야의 정보 콘텐츠.

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>{% include head.html %}</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="Autonomous GEO Research Lab 홈">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Autonomous GEO<small>RESEARCH LAB</small></span>
+      </a>
+      <nav aria-label="주 메뉴">
+        <a href="{{ '/articles/' | relative_url }}"{% if page.url contains '/articles/' or page.url contains '/topics/' %} aria-current="page"{% endif %}>콘텐츠</a>
+        <a href="{{ '/research/' | relative_url }}"{% if page.url == '/research/' %} aria-current="page"{% endif %}>실험 설계</a>
+        <a href="{{ '/results/' | relative_url }}"{% if page.url == '/results/' %} aria-current="page"{% endif %}>연구 결과</a>
+        <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>연구소 소개</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell">{{ content }}</main>
+  <footer class="site-footer"><div class="shell footer-inner"><div><strong>Autonomous GEO Research Lab</strong><p>독립 SEO · GEO 실험 연구 프로젝트</p></div><div><a href="{{ '/about/' | relative_url }}">편집 및 연구 원칙</a> <span aria-hidden="true">·</span> <a href="{{ '/sitemap.xml' | relative_url }}">사이트맵</a></div></div></footer>
+</body>
+</html>
