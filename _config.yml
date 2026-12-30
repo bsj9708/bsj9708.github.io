@@ -6,7 +6,7 @@ markdown: kramdown
 permalink: /articles/:slug/
 # GitHub Pages sets url and baseurl automatically when omitted.
 # Set url (https://YOUR-NAME.github.io) and baseurl ("" or "/REPOSITORY") only if necessary.
-google_site_verification: ""
+google_site_verification: "p8Z6bsxrtVMy8xgUQPJXpxyqbufXpHiPkt9UtXSFB1M"
 bing_site_verification: ""
 defaults:
   - scope:
